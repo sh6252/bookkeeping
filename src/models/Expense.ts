@@ -14,6 +14,22 @@ export interface IExpense extends Document {
     method: 'cash' | 'check' | 'credit' | 'bank_transfer' | 'other';
     reference?: string;
     date?: Date;
+    // פרטים ספציפיים לכל סוג תשלום
+    creditCard?: {
+      lastFourDigits: string;
+      installments?: number;
+    };
+    check?: {
+      number?: string;
+      bankNumber?: string;
+      accountNumber?: string;
+      dueDate?: Date;
+    };
+    bankTransfer?: {
+      bankNumber?: string;
+      accountNumber?: string;
+      reference?: string;
+    };
   };
   documentPath?: string; // נתיב לקובץ PDF
   notes?: string;
@@ -83,6 +99,22 @@ const ExpenseSchema: Schema = new Schema({
     },
     date: {
       type: Date
+    },
+    // פרטים ספציפיים לכל סוג תשלום
+    creditCard: {
+      lastFourDigits: { type: String, match: /^\d{4}$/ },
+      installments: { type: Number, min: 1, max: 36 }
+    },
+    check: {
+      number: { type: String, trim: true },
+      bankNumber: { type: String, trim: true },
+      accountNumber: { type: String, trim: true },
+      dueDate: { type: Date }
+    },
+    bankTransfer: {
+      bankNumber: { type: String, trim: true },
+      accountNumber: { type: String, trim: true },
+      reference: { type: String, trim: true }
     }
   },
   documentPath: {
