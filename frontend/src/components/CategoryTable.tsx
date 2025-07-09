@@ -1,0 +1,66 @@
+
+import React, { useState } from 'react';
+import { Table, TableHead, TableRow, TableCell, TableBody, Paper, IconButton, Tooltip } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import { Category } from '../types/category';
+import ConfirmDialog from './ConfirmDialog';
+
+
+interface Props {
+  data: Category[];
+  onEdit?: (category: Category) => void;
+  onDelete?: (id: string) => void;
+}
+
+const CategoryTable: React.FC<Props> = ({ data, onEdit, onDelete }) => {
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+
+  return (
+    <Paper>
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>שם קטגוריה</TableCell>
+            {(onEdit || onDelete) && <TableCell align="center">פעולות</TableCell>}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {data.map((row) => (
+            <TableRow key={row._id}>
+              <TableCell>{row.name}</TableCell>
+              {(onEdit || onDelete) && (
+                <TableCell align="center">
+                  {onEdit && (
+                    <Tooltip title="עריכה">
+                      <IconButton onClick={() => onEdit(row)} size="small" color="primary"><EditIcon /></IconButton>
+                    </Tooltip>
+                  )}
+                  {onDelete && (
+                    <Tooltip title="מחיקה">
+                      <IconButton onClick={() => setDeleteId(row._id!)} size="small" color="error"><DeleteIcon /></IconButton>
+                    </Tooltip>
+                  )}
+                </TableCell>
+              )}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <ConfirmDialog
+        open={!!deleteId}
+        title="אישור מחיקה"
+        content="האם למחוק את הקטגוריה? פעולה זו אינה הפיכה."
+        onConfirm={() => {
+          if (deleteId && onDelete) onDelete(deleteId);
+          setDeleteId(null);
+        }}
+        onCancel={() => setDeleteId(null)}
+        confirmText="מחק"
+        cancelText="ביטול"
+      />
+    </Paper>
+  );
+};
+
+export default CategoryTable;
