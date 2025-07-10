@@ -1,5 +1,6 @@
 import React from 'react';
-import { Box, Grid, TextField, MenuItem, Button } from '@mui/material';
+import { Box, TextField, MenuItem, Button } from '@mui/material';
+// import Grid from '@mui/material/Grid';
 
 interface ReportFiltersProps {
   onFilter: (filters: any) => void;
@@ -32,33 +33,31 @@ const ReportFilters: React.FC<ReportFiltersProps> = ({ onFilter }) => {
   };
 
   return (
-    <Box component="form" onSubmit={handleSubmit} sx={{ mb: 2 }}>
-      <Grid container spacing={2}>
-        <Grid item xs={12} md={3}>
-          <TextField label="מתאריך" type="date" name="from" fullWidth InputLabelProps={{ shrink: true }} value={filters.from} onChange={handleChange} />
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <TextField label="עד תאריך" type="date" name="to" fullWidth InputLabelProps={{ shrink: true }} value={filters.to} onChange={handleChange} />
-        </Grid>
-        <Grid item xs={12} md={2}>
-          <TextField label="לקוח" name="customer" fullWidth value={filters.customer} onChange={handleChange} />
-        </Grid>
-        <Grid item xs={12} md={2}>
-          <TextField label="קטגוריה" name="category" fullWidth value={filters.category} onChange={handleChange} />
-        </Grid>
-        <Grid item xs={12} md={2}>
-          <TextField select label="אופן תשלום" name="paymentType" fullWidth value={filters.paymentType} onChange={handleChange}>
-            {paymentTypes.map((option) => (
-              <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
-            ))}
-          </TextField>
-        </Grid>
-        <Grid item xs={12} md={12}>
-          <Button type="submit" variant="contained" color="primary" fullWidth>
-            סנן
-          </Button>
-        </Grid>
-      </Grid>
+    <Box component="form" onSubmit={handleSubmit} sx={{ mb: 2, display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 23%' }, minWidth: 180 }}>
+        <TextField label="מתאריך" type="date" name="from" fullWidth InputLabelProps={{ shrink: true }} value={filters.from} onChange={handleChange} />
+      </Box>
+      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 23%' }, minWidth: 180 }}>
+        <TextField label="עד תאריך" type="date" name="to" fullWidth InputLabelProps={{ shrink: true }} value={filters.to} onChange={handleChange} />
+      </Box>
+      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 15%' }, minWidth: 140 }}>
+        <TextField label="לקוח" name="customer" fullWidth value={filters.customer} onChange={handleChange} />
+      </Box>
+      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 15%' }, minWidth: 140 }}>
+        <TextField label="קטגוריה" name="category" fullWidth value={filters.category} onChange={handleChange} />
+      </Box>
+      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 15%' }, minWidth: 140 }}>
+        <TextField select label="אופן תשלום" name="paymentType" fullWidth value={filters.paymentType} onChange={handleChange}>
+          {paymentTypes.map((option) => (
+            <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
+          ))}
+        </TextField>
+      </Box>
+      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 100%' }, minWidth: 140 }}>
+        <Button type="submit" variant="contained" color="primary" fullWidth>
+          סנן
+        </Button>
+      </Box>
     </Box>
   );
 };

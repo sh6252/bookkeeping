@@ -1,5 +1,10 @@
 import React from 'react';
-import { Box, TextField, MenuItem, Button, Paper, Stack, Typography } from '@mui/material';
+import { Box, TextField, MenuItem, Button, Paper, Stack, Typography, Divider, InputAdornment, Tooltip } from '@mui/material';
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import PersonIcon from '@mui/icons-material/Person';
+import ReceiptIcon from '@mui/icons-material/Receipt';
+import SaveIcon from '@mui/icons-material/Save';
 import { useForm } from 'react-hook-form';
 import { Income } from '../types/income';
 import FileUpload from './FileUpload';
@@ -28,65 +33,95 @@ const IncomeForm: React.FC<{ onSubmit: (data: Income, file?: File) => void, defa
   };
 
   return (
-    <Paper elevation={2} sx={{ p: 2, mb: 2 }}>
+    <Paper elevation={3} sx={{ p: { xs: 2, md: 4 }, mb: 2, background: '#f8fafd', borderRadius: 4 }}>
+      <Typography variant="h5" color="primary" fontWeight={700} mb={2} display="flex" alignItems="center" gap={1}>
+        <ReceiptIcon color="primary" fontSize="large" /> טופס הכנסה
+      </Typography>
+      <Divider sx={{ mb: 2 }} />
       <Box component="form" onSubmit={handleSubmit(handleFormSubmit)} sx={{ mt: 2 }}>
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-          <TextField
-            label="מספר קבלה"
-            fullWidth
-            {...register('receiptNumber', { required: 'שדה חובה' })}
-            error={!!errors.receiptNumber}
-            helperText={errors.receiptNumber?.message}
-          />
-          <TextField
-            label="תאריך"
-            type="date"
-            fullWidth
-            InputLabelProps={{ shrink: true }}
-            {...register('date', { required: 'שדה חובה' })}
-            error={!!errors.date}
-            helperText={errors.date?.message}
-          />
+          <Tooltip title="מספר קבלה ייחודי" arrow>
+            <TextField
+              label="מספר קבלה"
+              fullWidth
+              {...register('receiptNumber', { required: 'שדה חובה' })}
+              error={!!errors.receiptNumber}
+              helperText={errors.receiptNumber?.message}
+              InputProps={{ startAdornment: <InputAdornment position="start"><ReceiptIcon color="action" /></InputAdornment> }}
+              aria-label="מספר קבלה"
+            />
+          </Tooltip>
+          <Tooltip title="תאריך קבלה" arrow>
+            <TextField
+              label="תאריך"
+              type="date"
+              fullWidth
+              InputLabelProps={{ shrink: true }}
+              {...register('date', { required: 'שדה חובה' })}
+              error={!!errors.date}
+              helperText={errors.date?.message}
+              InputProps={{ startAdornment: <InputAdornment position="start"><CalendarTodayIcon color="action" /></InputAdornment> }}
+              aria-label="תאריך"
+            />
+          </Tooltip>
         </Stack>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mt: 2 }}>
-          <TextField
-            label="לקוח"
-            fullWidth
-            {...register('customer', { required: 'שדה חובה' })}
-            error={!!errors.customer}
-            helperText={errors.customer?.message}
-          />
-          <TextField
-            label="סכום"
-            type="number"
-            fullWidth
-            {...register('amount', { required: 'שדה חובה', min: 0 })}
-            error={!!errors.amount}
-            helperText={errors.amount?.message}
-          />
+        <Divider sx={{ my: 2 }} />
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+          <Tooltip title="בחר לקוח" arrow>
+            <TextField
+              label="לקוח"
+              fullWidth
+              {...register('customer', { required: 'שדה חובה' })}
+              error={!!errors.customer}
+              helperText={errors.customer?.message}
+              InputProps={{ startAdornment: <InputAdornment position="start"><PersonIcon color="action" /></InputAdornment> }}
+              aria-label="לקוח"
+            />
+          </Tooltip>
+          <Tooltip title="סכום כולל מע׳מ" arrow>
+            <TextField
+              label="סכום"
+              type="number"
+              fullWidth
+              {...register('amount', { required: 'שדה חובה', min: 0 })}
+              error={!!errors.amount}
+              helperText={errors.amount?.message}
+              InputProps={{ startAdornment: <InputAdornment position="start"><AttachMoneyIcon color="success" /></InputAdornment> }}
+              aria-label="סכום"
+            />
+          </Tooltip>
         </Stack>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mt: 2 }}>
-          <TextField
-            label={'מע"מ'}
-            type="number"
-            fullWidth
-            {...register('vat', { required: 'שדה חובה', min: 0 })}
-            error={!!errors.vat}
-            helperText={errors.vat?.message}
-          />
-          <TextField
-            select
-            label="אופן תשלום"
-            fullWidth
-            {...register('paymentType', { required: 'שדה חובה' })}
-            error={!!errors.paymentType}
-            helperText={errors.paymentType?.message}
-          >
-            {paymentTypes.map((option) => (
-              <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
-            ))}
-          </TextField>
+        <Divider sx={{ my: 2 }} />
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+          <Tooltip title="מע׳מ בשקלים" arrow>
+            <TextField
+              label={'מע׳מ'}
+              type="number"
+              fullWidth
+              {...register('vat', { required: 'שדה חובה', min: 0 })}
+              error={!!errors.vat}
+              helperText={errors.vat?.message}
+              InputProps={{ startAdornment: <InputAdornment position="start"><AttachMoneyIcon color="secondary" /></InputAdornment> }}
+              aria-label="מע׳מ"
+            />
+          </Tooltip>
+          <Tooltip title="בחר אופן תשלום" arrow>
+            <TextField
+              select
+              label="אופן תשלום"
+              fullWidth
+              {...register('paymentType', { required: 'שדה חובה' })}
+              error={!!errors.paymentType}
+              helperText={errors.paymentType?.message}
+              aria-label="אופן תשלום"
+            >
+              {paymentTypes.map((option) => (
+                <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
+              ))}
+            </TextField>
+          </Tooltip>
         </Stack>
+        <Divider sx={{ my: 2 }} />
 
         {/* שדות דינמיים לפי אופן התשלום */}
         {paymentType === 'cash' && (
@@ -181,16 +216,17 @@ const IncomeForm: React.FC<{ onSubmit: (data: Income, file?: File) => void, defa
             multiline
             rows={2}
             {...register('details')}
+            aria-label="פרטים"
           />
         </Box>
         <FileUpload label="העלאת קובץ קבלה (אופציונלי)" onFileSelect={setFile} />
         {file && (
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+          <Typography variant="body2" color="primary" sx={{ mt: 1 }}>
             קובץ נבחר: {file.name}
           </Typography>
         )}
-        <Box sx={{ mt: 2 }}>
-          <Button type="submit" variant="contained" color="primary" fullWidth sx={{ fontWeight: 'bold', py: 1.5 }}>
+        <Box sx={{ mt: 3 }}>
+          <Button type="submit" variant="contained" color="primary" fullWidth sx={{ fontWeight: 'bold', py: 1.5 }} startIcon={<SaveIcon />} aria-label="שמור הכנסה">
             שמור
           </Button>
         </Box>
