@@ -75,11 +75,11 @@ const ReportsPage: React.FC = () => {
         <Tooltip title="ייצוא דוח כ-PDF (בקרוב)" arrow>
           <span>
             <Button
-              variant="outlined"
+              variant="contained"
               color="secondary"
               startIcon={<PictureAsPdfIcon />}
               onClick={handleExportPDF}
-              sx={{ fontWeight: 'bold', minWidth: 140 }}
+              sx={{ fontWeight: 'bold', minWidth: 140, boxShadow: 2, borderRadius: 2, px: 3, py: 1, fontSize: 18, letterSpacing: 0.5, transition: 'background 0.2s, box-shadow 0.2s', '&:hover': { background: 'linear-gradient(90deg, #f8ffae 0%, #43c6ac 100%)', color: 'primary.dark' } }}
               aria-label="ייצוא דוח PDF"
               tabIndex={0}
               disabled={loading}
@@ -89,8 +89,19 @@ const ReportsPage: React.FC = () => {
           </span>
         </Tooltip>
       </Stack>
-      <Paper sx={{ p: { xs: 1.5, sm: 2.5 }, mb: 3, borderRadius: 3, boxShadow: 2, bgcolor: 'background.paper', position: 'relative', overflow: 'hidden' }}>
-        <Box sx={{ position: 'absolute', top: 0, left: 0, width: 6, height: '100%', bgcolor: 'info.light', opacity: 0.10, borderTopLeftRadius: 12, borderBottomLeftRadius: 12 }} />
+      <Paper sx={{
+        p: { xs: 1.5, sm: 2.5 },
+        mb: 3,
+        borderRadius: 3,
+        boxShadow: 2,
+        bgcolor: 'background.paper',
+        position: 'relative',
+        overflow: 'hidden',
+        transition: 'box-shadow 0.3s',
+        '&:hover': { boxShadow: 6, borderColor: 'info.light' },
+      }}>
+        <Box sx={{ position: 'absolute', top: 0, left: 0, width: 6, height: '100%', bgcolor: 'info.light', opacity: 0.13, borderTopLeftRadius: 12, borderBottomLeftRadius: 12, transition: 'opacity 0.3s' }} />
+        <Box sx={{ position: 'absolute', bottom: 0, right: 0, width: '100%', height: 5, bgcolor: 'info.light', opacity: 0.07, borderBottomLeftRadius: 12, borderBottomRightRadius: 12 }} />
         <ReportFilters onFilter={setFilters} />
       </Paper>
       <Divider sx={{ mb: 3, borderColor: 'divider', mx: -2 }} />
@@ -98,29 +109,139 @@ const ReportsPage: React.FC = () => {
         <UniversalLoader text="טוען דוחות..." />
       ) : (
         <Stack spacing={3}>
-          <Paper sx={{ p: { xs: 1.5, sm: 2.5 }, borderRadius: 3, boxShadow: 1, bgcolor: 'background.paper', position: 'relative', overflow: 'hidden', transition: 'box-shadow 0.3s' }}>
-            <Box sx={{ position: 'absolute', top: 0, right: 0, width: 8, height: '100%', bgcolor: 'primary.light', opacity: 0.10, borderTopRightRadius: 12, borderBottomRightRadius: 12 }} />
-            <Box sx={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: 6, bgcolor: 'success.light', opacity: 0.07, borderBottomLeftRadius: 12, borderBottomRightRadius: 12 }} />
-            <ReportSummary summary={summary || { totalIncome: 0, totalExpense: 0 }} />
+          <Paper sx={{
+            p: { xs: 1.5, sm: 2.5 },
+            borderRadius: 3,
+            boxShadow: 1,
+            bgcolor: 'background.paper',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'box-shadow 0.3s',
+            '&:hover': { boxShadow: 6, borderColor: 'primary.light' },
+          }}>
+            <Box sx={{ position: 'absolute', top: 0, right: 0, width: 8, height: '100%', bgcolor: 'primary.light', opacity: 0.13, borderTopRightRadius: 12, borderBottomRightRadius: 12, transition: 'opacity 0.3s' }} />
+            <Box sx={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: 6, bgcolor: 'success.light', opacity: 0.09, borderBottomLeftRadius: 12, borderBottomRightRadius: 12 }} />
+            <Box sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: 'stretch',
+              gap: { xs: 2, sm: 4 },
+              width: '100%',
+              justifyContent: 'space-between',
+            }}>
+              <ReportSummary summary={summary || { totalIncome: 0, totalExpense: 0 }} />
+              <Box sx={{
+                display: { xs: 'none', sm: 'flex' },
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
+                minWidth: 120,
+                px: 2,
+                color: 'primary.light',
+                fontWeight: 'bold',
+                fontSize: 18,
+                letterSpacing: 1,
+                opacity: 0.7,
+                userSelect: 'none',
+              }}>
+                {/* פס אנכי דקורטיבי לצד הסיכום */}
+                <Box sx={{ width: 4, height: 60, bgcolor: 'primary.light', borderRadius: 2, mb: 1 }} />
+                סיכום
+              </Box>
+            </Box>
           </Paper>
           <Divider sx={{ my: 1, borderColor: 'divider', mx: -2 }} />
           {chartData && chartData.labels && chartData.labels.length > 0 ? (
-            <Paper sx={{ p: { xs: 1.5, sm: 2.5 }, borderRadius: 3, boxShadow: 1, bgcolor: 'background.paper', position: 'relative', overflow: 'hidden', transition: 'box-shadow 0.3s' }}>
-              <Box sx={{ position: 'absolute', top: 0, left: 0, width: 8, height: '100%', bgcolor: 'secondary.light', opacity: 0.10, borderTopLeftRadius: 12, borderBottomLeftRadius: 12 }} />
-              <Box sx={{ position: 'absolute', top: 0, right: 0, width: '100%', height: 6, bgcolor: 'warning.light', opacity: 0.07, borderTopLeftRadius: 12, borderTopRightRadius: 12 }} />
-              <DashboardChart
-                labels={chartData.labels || []}
-                incomeData={chartData.incomeData || []}
-                expenseData={chartData.expenseData || []}
-                title={chartData.title}
-                height={350}
-              />
+            <Paper sx={{
+              p: { xs: 1.5, sm: 2.5 },
+              borderRadius: 3,
+              boxShadow: 1,
+              bgcolor: 'background.paper',
+              position: 'relative',
+              overflow: 'hidden',
+              transition: 'box-shadow 0.3s',
+              '&:hover': { boxShadow: 6, borderColor: 'secondary.light' },
+            }}>
+              <Box sx={{ position: 'absolute', top: 0, left: 0, width: 8, height: '100%', bgcolor: 'secondary.light', opacity: 0.13, borderTopLeftRadius: 12, borderBottomLeftRadius: 12, transition: 'opacity 0.3s' }} />
+              <Box sx={{ position: 'absolute', top: 0, right: 0, width: '100%', height: 6, bgcolor: 'warning.light', opacity: 0.09, borderTopLeftRadius: 12, borderTopRightRadius: 12 }} />
+              <Box sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: 'stretch',
+                gap: { xs: 2, sm: 4 },
+                width: '100%',
+                justifyContent: 'space-between',
+              }}>
+                <DashboardChart
+                  labels={chartData.labels || []}
+                  incomeData={chartData.incomeData || []}
+                  expenseData={chartData.expenseData || []}
+                  title={chartData.title}
+                  height={350}
+                />
+                <Box sx={{
+                  display: { xs: 'none', sm: 'flex' },
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  minWidth: 120,
+                  px: 2,
+                  color: 'secondary.light',
+                  fontWeight: 'bold',
+                  fontSize: 18,
+                  letterSpacing: 1,
+                  opacity: 0.7,
+                  userSelect: 'none',
+                }}>
+                  {/* פס אנכי דקורטיבי לצד הגרף */}
+                  <Box sx={{ width: 4, height: 60, bgcolor: 'secondary.light', borderRadius: 2, mb: 1 }} />
+                  גרף
+                </Box>
+              </Box>
             </Paper>
           ) : (
-            <Box sx={{ textAlign: 'center', color: 'text.secondary', py: 4, fontSize: 18, bgcolor: 'background.paper', borderRadius: 3, boxShadow: 1, position: 'relative', overflow: 'hidden' }}>
-              <Box sx={{ position: 'absolute', top: 0, left: 0, width: 8, height: '100%', bgcolor: 'grey.300', opacity: 0.10, borderTopLeftRadius: 12, borderBottomLeftRadius: 12 }} />
-              <Box sx={{ position: 'absolute', bottom: 0, right: 0, width: '100%', height: 6, bgcolor: 'grey.100', opacity: 0.07, borderBottomLeftRadius: 12, borderBottomRightRadius: 12 }} />
-              לא נמצאו נתונים להצגה בדוח זה.
+            <Box sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: 'stretch',
+              gap: { xs: 2, sm: 4 },
+              width: '100%',
+              justifyContent: 'space-between',
+              textAlign: 'center',
+              color: 'text.secondary',
+              py: 4,
+              fontSize: 18,
+              bgcolor: 'background.paper',
+              borderRadius: 3,
+              boxShadow: 1,
+              position: 'relative',
+              overflow: 'hidden',
+              transition: 'box-shadow 0.3s',
+              '&:hover': { boxShadow: 6, borderColor: 'grey.300' },
+            }}>
+              <Box sx={{ position: 'absolute', top: 0, left: 0, width: 8, height: '100%', bgcolor: 'grey.300', opacity: 0.13, borderTopLeftRadius: 12, borderBottomLeftRadius: 12, transition: 'opacity 0.3s' }} />
+              <Box sx={{ position: 'absolute', bottom: 0, right: 0, width: '100%', height: 6, bgcolor: 'grey.100', opacity: 0.09, borderBottomLeftRadius: 12, borderBottomRightRadius: 12 }} />
+              <Box sx={{ flex: 1 }}>
+                לא נמצאו נתונים להצגה בדוח זה.
+              </Box>
+              <Box sx={{
+                display: { xs: 'none', sm: 'flex' },
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
+                minWidth: 120,
+                px: 2,
+                color: 'grey.400',
+                fontWeight: 'bold',
+                fontSize: 18,
+                letterSpacing: 1,
+                opacity: 0.7,
+                userSelect: 'none',
+              }}>
+                {/* פס אנכי דקורטיבי לצד empty state */}
+                <Box sx={{ width: 4, height: 60, bgcolor: 'grey.300', borderRadius: 2, mb: 1 }} />
+                אין גרף
+              </Box>
             </Box>
           )}
         </Stack>
