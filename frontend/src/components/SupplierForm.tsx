@@ -9,7 +9,8 @@ import { useForm } from 'react-hook-form';
 import { Supplier } from '../types/supplier';
 
 const SupplierForm: React.FC<{ onSubmit: (data: Supplier) => void, defaultValues?: Partial<Supplier> }> = ({ onSubmit, defaultValues }) => {
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<Supplier>({ defaultValues });
+  const { register, handleSubmit, reset, formState } = useForm<Supplier>({ defaultValues });
+  const { errors, isSubmitting } = formState;
 
   React.useEffect(() => {
     if (defaultValues) reset(defaultValues);
@@ -21,22 +22,26 @@ const SupplierForm: React.FC<{ onSubmit: (data: Supplier) => void, defaultValues
   };
 
   return (
-    <Paper elevation={3} sx={{ p: { xs: 2, md: 4 }, mb: 2, background: '#f8fafd', borderRadius: 4 }}>
-      <Typography variant="h5" color="secondary" fontWeight={700} mb={2} display="flex" alignItems="center" gap={1}>
+    <Paper elevation={3} sx={{ p: { xs: 2, md: 4 }, mb: 2, background: 'linear-gradient(135deg, #f8fafd 80%, #fce4ec 100%)', borderRadius: 4, boxShadow: 4, transition: 'box-shadow 0.3s', '&:hover': { boxShadow: 8 } }}>
+      <Typography variant="h5" color="secondary" fontWeight={700} mb={2} display="flex" alignItems="center" gap={1} role="heading" aria-level={1}>
         <BusinessIcon color="secondary" fontSize="large" /> טופס ספק
       </Typography>
+      <Typography variant="body2" color="text.secondary" mb={1} id="supplier-form-desc">
+        נא למלא את כל השדות הרלוונטיים. שדות חובה מסומנים ב-*. כל המידע נשמר באופן מאובטח.
+      </Typography>
       <Divider sx={{ mb: 2 }} />
-      <Box component="form" onSubmit={handleSubmit(handleFormSubmit)} sx={{ mt: 2 }}>
+      <Box component="form" onSubmit={handleSubmit(handleFormSubmit)} sx={{ mt: 2 }} aria-describedby="supplier-form-desc">
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
           <Tooltip title="שם מלא של הספק" arrow>
             <TextField
-              label="שם ספק"
+              label="שם ספק *"
               fullWidth
               {...register('name', { required: 'שדה חובה' })}
               error={!!errors.name}
               helperText={errors.name?.message}
               InputProps={{ startAdornment: <InputAdornment position="start"><BusinessIcon color="action" /></InputAdornment> }}
               aria-label="שם ספק"
+              aria-describedby={errors.name ? 'supplier-name-error' : undefined}
             />
           </Tooltip>
           <Tooltip title="טלפון ליצירת קשר" arrow>
@@ -71,9 +76,18 @@ const SupplierForm: React.FC<{ onSubmit: (data: Supplier) => void, defaultValues
             />
           </Tooltip>
         </Stack>
-        <Box sx={{ mt: 3 }}>
-          <Button type="submit" variant="contained" color="primary" fullWidth sx={{ fontWeight: 'bold', py: 1.5 }} startIcon={<SaveIcon />} aria-label="שמור ספק">
-            שמור
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 3 }}>
+          <Button
+            type="submit"
+            variant="contained"
+            color="secondary"
+            startIcon={<SaveIcon />}
+            sx={{ fontWeight: 'bold', borderRadius: 2, px: 4, py: 1.2, fontSize: 18, letterSpacing: 0.5, boxShadow: 2, transition: 'background 0.2s, box-shadow 0.2s, transform 0.1s', '&:hover': { background: 'linear-gradient(90deg, #f8ffae 0%, #f06292 100%)', color: 'secondary.dark', transform: 'scale(1.04)' }, minWidth: 160 }}
+            aria-label="שמור ספק"
+            tabIndex={0}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'שומר...' : 'שמור'}
           </Button>
         </Box>
       </Box>

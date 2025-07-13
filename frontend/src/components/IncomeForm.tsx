@@ -18,7 +18,8 @@ const paymentTypes = [
 
 const IncomeForm: React.FC<{ onSubmit: (data: Income, file?: File) => void, defaultValues?: Partial<Income> }> = ({ onSubmit, defaultValues }) => {
 
-  const { register, handleSubmit, reset, watch, formState: { errors } } = useForm<Income>({ defaultValues });
+  const { register, handleSubmit, reset, watch, formState } = useForm<Income>({ defaultValues });
+  const { errors, isSubmitting } = formState;
   const [file, setFile] = React.useState<File | undefined>();
   const paymentType = watch('paymentType');
 
@@ -226,8 +227,17 @@ const IncomeForm: React.FC<{ onSubmit: (data: Income, file?: File) => void, defa
           </Typography>
         )}
         <Box sx={{ mt: 3 }}>
-          <Button type="submit" variant="contained" color="primary" fullWidth sx={{ fontWeight: 'bold', py: 1.5 }} startIcon={<SaveIcon />} aria-label="שמור הכנסה">
-            שמור
+          <Button
+            type="submit"
+            variant="contained"
+            color="primary"
+            fullWidth
+            sx={{ fontWeight: 'bold', py: 1.5 }}
+            startIcon={<SaveIcon />}
+            aria-label="שמור הכנסה"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'שומר...' : 'שמור'}
           </Button>
         </Box>
       </Box>

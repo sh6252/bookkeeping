@@ -39,9 +39,26 @@ const ReportsPage: React.FC = () => {
     setChartData(res.data);
   };
 
-  const handleExportPDF = () => {
-    // קריאה ל-API צד שרת שמייצר PDF, או שימוש ב-client jsPDF בעתיד
-    setSnackbar({open: true, message: 'פיצ׳ר ייצוא PDF יתווסף בקרוב!', severity: 'info'});
+  const handleExportPDF = async () => {
+    setLoading(true);
+    try {
+      const res = await axios.get('/api/reports/pdf', {
+        params: filters,
+        responseType: 'blob',
+      });
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'דוח_הכנסות_הוצאות.pdf');
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode?.removeChild(link);
+      setSnackbar({open: true, message: 'הדוח ירד בהצלחה כ-PDF', severity: 'success'});
+    } catch (err) {
+      setSnackbar({open: true, message: 'שגיאה ביצירת PDF', severity: 'error'});
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -72,7 +89,7 @@ const ReportsPage: React.FC = () => {
           <PictureAsPdfIcon sx={{ color: 'secondary.main', fontSize: 36, ml: 1 }} />
           דוחות
         </Typography>
-        <Tooltip title="ייצוא דוח כ-PDF (בקרוב)" arrow>
+        <Tooltip title="ייצוא דוח כ-PDF" arrow>
           <span>
             <Button
               variant="contained"
@@ -84,7 +101,7 @@ const ReportsPage: React.FC = () => {
               tabIndex={0}
               disabled={loading}
             >
-              ייצוא PDF
+              {loading ? 'מייצא...' : 'ייצוא PDF'}
             </Button>
           </span>
         </Tooltip>
