@@ -1,0 +1,14 @@
+node_modules/
+project/node_modules/
+project/frontend/node_modules/
+dist/
+build/
+.env
+.env.local
+uploads/
+.DS_Store
+.vscode/
+npm-debug.log
+yarn-error.log
+coverage/
+*.log
